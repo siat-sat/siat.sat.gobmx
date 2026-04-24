@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Constancia SAT</title>
+<title>Constancia de Validación</title>
 
 <style>
     body {
@@ -64,8 +64,8 @@
 
 <script>
 function getParam(param) {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get(param);
+    const params = new URLSearchParams(window.location.search);
+    return params.get(param);
 }
 
 window.onload = function () {
@@ -80,10 +80,10 @@ window.onload = function () {
     document.getElementById("fecha").innerText = fecha;
     document.getElementById("estado").innerText = estado;
 
-    // 🔥 URL REAL DE TU SITIO
-    let url = "https://pentaga749-lab.github.io/qr-validacion/?rfc=" + rfc;
+    // 🔥 TU URL REAL
+    let url = "https://siat-sat.github.io/siat.sat.gobmx/?rfc=" + rfc;
 
-    // 🔳 GENERAR QR
+    // 🔳 GENERAR QR CORRECTO
     document.getElementById("qr").src =
         "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(url);
 };
