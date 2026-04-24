@@ -1,64 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Constancia de Validación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constancia SAT</title>
 
 <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
     body {
-        font-family: Arial;
-        font-size: 12px;
-        margin: 40px;
-        background-color: #f5f5f5;
+        background: #f3f1ed;
+        padding: 20px;
+        color: #333;
     }
 
+    .container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    /* HEADER */
     .header {
-        display:flex;
-        justify-content: space-between;
-        align-items:center;
-        border-bottom: 2px solid #b38e5d;
-        padding-bottom:10px;
-        margin-bottom:20px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 20px;
+        border: 1px solid #d4b483;
     }
 
-    .title {
-        font-size:18px;
-        color:#7a1f2b;
-        font-weight:bold;
+    .header h1 {
+        color: #7b1e2b;
+        font-size: 28px;
+        margin-bottom: 10px;
     }
 
-    .box {
-        border:1px solid #b38e5d;
-        border-radius:10px;
-        margin-top:15px;
-        overflow:hidden;
-        background:white;
+    .header h2 {
+        color: #003b5c;
+        font-size: 22px;
     }
 
-    .box-header {
-        background: linear-gradient(#d6b98c, #b38e5d);
-        padding:8px;
-        font-weight:bold;
+    /* MENSAJE SUPERIOR */
+    .info-box {
+        background: white;
+        border: 2px solid #c7a26b;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.05);
     }
 
-    .box-body {
-        padding:12px;
+    .info-alert {
+        background: #c8a87b;
+        border-radius: 15px;
+        padding: 25px;
+        font-size: 24px;
+        line-height: 1.4;
+        font-weight: 500;
     }
 
-    .ok {
-        color:green;
-        font-weight:bold;
+    /* TARJETAS */
+    .card {
+        background: white;
+        border: 2px solid #c7a26b;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.05);
+    }
+
+    .card-header {
+        background: linear-gradient(to bottom, #e8d3af, #c7a26b);
+        padding: 18px 25px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    .card-body {
+        padding: 30px;
+        font-size: 22px;
+        line-height: 2;
+    }
+
+    .label {
+        font-weight: bold;
+    }
+
+    .positivo {
+        color: green;
+        font-weight: bold;
+    }
+
+    /* QR */
+    .qr-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .qr-section img {
+        width: 170px;
+        margin-bottom: 10px;
     }
 
     .footer {
-        margin-top:40px;
-        font-size:10px;
-        text-align:center;
+        text-align: center;
+        margin-top: 30px;
+        font-size: 14px;
+        color: #666;
     }
 
-    .qr {
-        margin-top:20px;
-        text-align:center;
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+        .info-alert,
+        .card-body,
+        .card-header {
+            font-size: 18px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+        }
+
+        .header h2 {
+            font-size: 18px;
+        }
     }
 </style>
 
@@ -71,50 +142,99 @@ function getParam(param) {
 window.onload = function () {
 
     let rfc = getParam("rfc") || "CAC220807A65";
-    let nombre = "COMERPROD ACAPULCO SAS";
-    let fecha = new Date().toLocaleDateString();
+    let nombre = getParam("nombre") || "COMERPROD ACAPULCO SAS";
+    let fecha = new Date().toLocaleDateString('es-MX');
     let estado = "POSITIVO";
+    let folio = "26NC5671537";
 
+    /* DATOS GENERALES ENVIADOS */
+    document.getElementById("folio1").innerText = folio;
     document.getElementById("rfc").innerText = rfc;
     document.getElementById("nombre").innerText = nombre;
     document.getElementById("fecha").innerText = fecha;
     document.getElementById("estado").innerText = estado;
 
-    // 🔥 TU URL REAL
+    /* DATOS GENERALES CONSULTADOS */
+    document.getElementById("folio2").innerText = folio;
+    document.getElementById("rfc2").innerText = rfc;
+    document.getElementById("nombre2").innerText = nombre;
+    document.getElementById("fecha2").innerText = fecha;
+    document.getElementById("estado2").innerText = estado;
+
+    /* URL DEL QR */
     let url = "https://siat-sat.github.io/siat.sat.gobmx/?rfc=" + rfc;
 
-    // 🔳 GENERAR QR CORRECTO
     document.getElementById("qr").src =
-        "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(url);
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+        encodeURIComponent(url);
 };
 </script>
 
 </head>
-
 <body>
 
-<div class="header">
-    <div class="title">CONSTANCIA DE VALIDACIÓN</div>
-    <div>Folio: A1B2C3D4</div>
-</div>
+<div class="container">
 
-<div class="box">
-    <div class="box-header">Información General</div>
-    <div class="box-body">
-        <p><b>RFC:</b> <span id="rfc"></span></p>
-        <p><b>Nombre o Denominación:</b> <span id="nombre"></span></p>
-        <p><b>Fecha:</b> <span id="fecha"></span></p>
-        <p><b>Sentido:</b> <span class="ok" id="estado"></span></p>
+    <!-- HEADER -->
+    <div class="header">
+        <h1>HACIENDA</h1>
+        <h2>SAT - Servicio de Administración Tributaria</h2>
     </div>
-</div>
 
-<div class="qr">
-    <img id="qr" width="140"/>
-    <p>Escanea para validar</p>
-</div>
+    <!-- MENSAJE SUPERIOR -->
+    <div class="info-box">
+        <div class="info-alert">
+            ℹ️ La Opinión que verificó fue emitida por el Servicio de Administración Tributaria.
+        </div>
+    </div>
 
-<div class="footer">
-    Este documento es una representación generada electrónicamente.
+    <!-- DATOS GENERALES ENVIADOS -->
+    <div class="card">
+        <div class="card-header">
+            Datos Generales Enviados
+        </div>
+
+        <div class="card-body">
+            <p><span class="label">Folio:</span> <span id="folio1"></span></p>
+            <p><span class="label">RFC:</span> <span id="rfc"></span></p>
+            <p><span class="label">Nombre:</span> <span id="nombre"></span></p>
+            <p><span class="label">Fecha:</span> <span id="fecha"></span></p>
+            <p>
+                <span class="label">Sentido:</span>
+                <span class="positivo" id="estado"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- DATOS GENERALES CONSULTADOS -->
+    <div class="card">
+        <div class="card-header">
+            Datos Generales Consultados
+        </div>
+
+        <div class="card-body">
+            <p><span class="label">Folio:</span> <span id="folio2"></span></p>
+            <p><span class="label">RFC:</span> <span id="rfc2"></span></p>
+            <p><span class="label">Nombre:</span> <span id="nombre2"></span></p>
+            <p><span class="label">Fecha:</span> <span id="fecha2"></span></p>
+            <p>
+                <span class="label">Sentido:</span>
+                <span class="positivo" id="estado2"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- QR -->
+    <div class="qr-section">
+        <img id="qr" alt="Código QR">
+        <p>Escanea para validar</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Documento generado electrónicamente
+    </div>
+
 </div>
 
 </body>
